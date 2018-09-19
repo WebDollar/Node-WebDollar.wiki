@@ -1,4 +1,4 @@
-The Testnet is designed to allow to easily push and test changes to the WebDollar nodes. For all commits on all branches, a docker container is being built and stored. If you want to test a particular version go to the DockerHub dashboard and go the the Tags section. Tag names are based on commit hashes.
+The Testnet is designed to allow to easily push and test changes to the WebDollar nodes. For all commits on all branches, a docker container is being built and stored. If you want to test a particular version go to the DockerHub dashboard and go the Tags section. Tag names are based on commit hashes.
 
 ## Pipeline
 
