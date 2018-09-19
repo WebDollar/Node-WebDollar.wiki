@@ -1,4 +1,4 @@
-# WebDollar Testnet
+The Testnet is designed to allow to easily push and test changes to the WebDollar nodes. For all commits on all branches, a docker container is being built and stored. If you want to test a particular version go to the DockerHub dashboard and go the the Tags section. Tag names are based on commit hashes.
 
 ## Pipeline
 
@@ -10,4 +10,10 @@ Github -> Wercker -> DockerHub -> Rancher
 * Wercker: https://app.wercker.com/WebDollar/Node-WebDollar
 * DockerHub: https://hub.docker.com/r/webdollarcoin/node-webdollar
 * Rancher: http://rancher.hostero.eu:8080
+
+## Test locally
+
+`docker run -it -e NETWORK=testnet webdollarcoin/node-webdollar:master`
+
+Note: You can replace master with any commit hash.
 
