@@ -7,7 +7,7 @@ Tag names are based on commit hashes.
 
 Github -> Wercker -> DockerHub -> Rancher
 
-## Services
+### Services
 
 * Github: https://github.com/WebDollar/Node-WebDollar
 * Wercker: https://app.wercker.com/WebDollar/Node-WebDollar
@@ -16,8 +16,7 @@ Github -> Wercker -> DockerHub -> Rancher
 
 ## Test locally
 
-`export NETWORK=testnet`
-`npm run commands`
+`export NETWORK=testnet`, and then `npm run commands`
 
 Note: If you have a `blockchainDB3` from Mainnet, you have to delete it.
 
