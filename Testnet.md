@@ -16,6 +16,13 @@ Github -> Wercker -> DockerHub -> Rancher
 
 ## Test locally
 
+`export NETWORK=testnet`
+`npm run commands`
+
+Note: If you have a `blockchainDB3` from Mainnet, you have to delete it.
+
+## Test locally on Docker
+
 `docker run -it -e NETWORK=testnet webdollarcoin/node-webdollar:master`
 
 Note: You can replace master with any commit hash.
