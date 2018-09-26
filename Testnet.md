@@ -17,3 +17,7 @@ Github -> Wercker -> DockerHub -> Rancher
 
 Note: You can replace master with any commit hash.
 
+## Explore changes
+
+You can use the WebdScan explorer for testnet: https://testnet.webdscan.io
+
