@@ -1,5 +1,6 @@
-
-**Contents**
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [JSON RPC API](#json-rpc-api)
   - [JSON-RPC Endpoint](#json-rpc-endpoint)
@@ -32,54 +33,76 @@
         - [Parameters](#parameters-5)
         - [Returns](#returns-5)
         - [Example](#example-5)
-      - [blockNumber](#blocknumber)
+      - [deleteAccount](#deleteaccount)
         - [Parameters](#parameters-6)
         - [Returns](#returns-6)
         - [Example](#example-6)
-      - [getBalance](#getbalance)
+      - [encryptAccount](#encryptaccount)
         - [Parameters](#parameters-7)
         - [Returns](#returns-7)
         - [Example](#example-7)
-      - [getTransactionCount](#gettransactioncount)
+      - [exportAccount](#exportaccount)
         - [Parameters](#parameters-8)
         - [Returns](#returns-8)
         - [Example](#example-8)
-      - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
+      - [importAccount](#importaccount)
         - [Parameters](#parameters-9)
         - [Returns](#returns-9)
         - [Example](#example-9)
-      - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
+      - [newAccount](#newaccount)
         - [Parameters](#parameters-10)
         - [Returns](#returns-10)
         - [Example](#example-10)
-      - [sendTransaction](#sendtransaction)
+      - [blockNumber](#blocknumber)
         - [Parameters](#parameters-11)
         - [Returns](#returns-11)
+        - [Example](#example-11)
+      - [getBalance](#getbalance)
+        - [Parameters](#parameters-12)
+        - [Returns](#returns-12)
         - [Example](#example-12)
-      - [sendRawTransaction](#sendrawtransaction)
+      - [getTransactionCount](#gettransactioncount)
         - [Parameters](#parameters-13)
         - [Returns](#returns-13)
         - [Example](#example-13)
-      - [getBlockByHash](#getblockbyhash)
+      - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
         - [Parameters](#parameters-14)
         - [Returns](#returns-14)
         - [Example](#example-14)
-      - [getBlockByNumber](#getblockbynumber)
+      - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
         - [Parameters](#parameters-15)
         - [Returns](#returns-15)
         - [Example](#example-15)
-      - [getTransactionByHash](#gettransactionbyhash)
+      - [sendTransaction](#sendtransaction)
         - [Parameters](#parameters-16)
         - [Returns](#returns-16)
         - [Example](#example-16)
-      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+      - [sendRawTransaction](#sendrawtransaction)
         - [Parameters](#parameters-17)
         - [Returns](#returns-17)
         - [Example](#example-17)
-      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+      - [getBlockByHash](#getblockbyhash)
         - [Parameters](#parameters-18)
         - [Returns](#returns-18)
         - [Example](#example-18)
+      - [getBlockByNumber](#getblockbynumber)
+        - [Parameters](#parameters-19)
+        - [Returns](#returns-19)
+        - [Example](#example-19)
+      - [getTransactionByHash](#gettransactionbyhash)
+        - [Parameters](#parameters-20)
+        - [Returns](#returns-20)
+        - [Example](#example-20)
+      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+        - [Parameters](#parameters-21)
+        - [Returns](#returns-21)
+        - [Example](#example-21)
+      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+        - [Parameters](#parameters-22)
+        - [Returns](#returns-22)
+        - [Example](#example-22)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # JSON RPC API
 
@@ -130,6 +153,11 @@ The examples also do not include the URL/IP & port combination which must be the
 * [protocolVersion](#protocolversion)
 * [syncing](#syncing)
 * [accounts](#accounts)
+* [deleteAccount](#deleteaccount)
+* [encryptAccount](#encryptaccount)
+* [exportAccount](#exportaccount)
+* [importAccount](#importaccount)
+* [newAccount](#newaccount)
 * [blockNumber](#blocknumber)
 * [getBalance](#getbalance)
 * [getTransactionCount](#gettransactioncount)
@@ -299,7 +327,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"syncing","params":[],"id":1}'
 
 #### accounts
 
-Returns a list of addresses in the wallet.
+Returns a list of accounts in the wallet.
 
 
 ##### Parameters
@@ -307,7 +335,7 @@ Returns a list of addresses in the wallet.
 
 ##### Returns
 
-`Array of Object`, The addresses included in the wallet
+`Array of Object`, The accounts included in the wallet
 
 ##### Example
 ```js
@@ -322,7 +350,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accounts","params":[],"id":1}'
 }
 
 // or with balance
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"accounts","params":[true],"id":1}'
 
+// Result
 {
     "id":1,
     "jsonrpc": "2.0",
@@ -333,6 +364,177 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"accounts","params":[],"id":1}'
             "balance_raw": 2000000
         }
     ]
+}
+```
+
+***
+
+#### deleteAccount
+
+Removes an account from the wallet.
+
+
+##### Parameters
+1. `String` - The account to remove
+2. `String` - The encryption password, if the account was previously encrypted
+
+##### Returns
+
+`Boolean`, The status of the operation
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"deleteAccount","params":["WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$"],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : true
+}
+
+// or with password if the account was previously encrypted
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"deleteAccount","params":["WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$", "<12 words password>"],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : true
+}
+```
+
+***
+
+#### encryptAccount
+
+Encrypt an existing account from the wallet, which is not already encrypted.
+
+
+##### Parameters
+1. `String` - The account to encrypt
+
+##### Returns
+
+`String`, The generated password for the account
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"encryptAccount","params":["WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$"],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : "<12 words password>"
+}
+```
+
+***
+
+#### exportAccount
+
+Exports an existing account from the wallet.
+
+
+##### Parameters
+1. `String` - The account to export
+
+##### Returns
+
+`Object`, The JSON containing all the informations describing the account
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"exportAccount","params":["WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$"],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : {
+        "version"   : "0.1",
+        "address"   : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$",
+        "publicKey" : "<address public key>",
+        "privateKey": "<address private key>"
+    }
+}
+```
+
+***
+
+#### importAccount
+
+Imports an existing account from a JSON Object.
+
+
+##### Parameters
+1. `Object` - The JSON object containing the informations describing an account
+
+##### Returns
+
+`Object`, An object describing the imported account
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"importAccount","params":["WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$"],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : {
+        "address"   : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$",
+        "publicKey" : "<address public key>",
+    }
+}
+```
+
+***
+
+#### newAccount
+
+Creates a new account in the wallet.
+
+
+##### Parameters
+1. `Boolean` - If `true`, the account will be encrypted and the response will include also the generated password
+
+##### Returns
+
+`Object`, An object containing the newly created account and the generated password (in case encryption was set)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"newAccount","params":[],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : {
+        "address" : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$"
+    }
+}
+
+// or if the account should be encrypted
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"newAccount","params":[true],"id":1}'
+
+// Result
+{
+    "id"     : 1,
+    "jsonrpc": "2.0",
+    "result" : {
+        "address" : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$",
+        "password": "<12 words password>"
+    }
 }
 ```
 
