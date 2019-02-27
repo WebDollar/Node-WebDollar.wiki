@@ -896,9 +896,6 @@ Result see [getBlockByHash](#getblockbyhash)
 
 Returns the information about a transaction requested by transaction hash.
 
-!!! Important: This method is not available yet
-
-
 ##### Parameters
 
 1. `String` - hash of a transaction
@@ -920,13 +917,19 @@ params: [
   - `time_lock`: `Integer` - the time_lock of the transaction.
   - `from_length`: `Integer` - the number of "from" addresses.
   - `to_length`: `Integer` - the number of "to" addresses.
-  - `fee`: `Integer` - the fee of the transaction.
+  - `fee`: `Float` - the fee of the transaction.
   - `fee_raw`: `Integer` - the fee of the transaction in Webdollar coins.
+  - `amount`: `Float` - the amount sent (without fee).
+  - `amount_raw`: `Integer` - the amount sent (without fee) in Webdollar coins.
+  - `total_amount`: `Float` - the total amount sent (including the fee).
+  - `total_amount_raw`: `Integer` - the total amount sent (including the fee) in Webdollar coins.
   - `timestamp`: `String` - the timestamp of the transaction. `null` when its pending.
   - `timestamp_UTC`: `Integer` - the timestamp of the transaction in UTC. `null` when its pending.
   - `timestamp_block`: `Integer` - the timestamp of the block. `null` when its pending.
   - `createdAtUTC`: `String` - the formatted timestamp in UTC for when the block was created. `null` when its pending.
   - `block_id`: `Integer` - block number where this transaction was in. `null` when its pending.
+  - `isConfirmed`: `Boolean` - Whether the transaction is confirmed or not,
+  - `isVirtual`: `Boolean` - Whether the transaction is virtual or not,
   - `from`: `Object` - The list of sending addresses
     - `from[trxs]`: `Array` - The information about a single address
         - `from[trxs][][trx_from_address]` - The address
@@ -963,29 +966,35 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getTransactionByHash","params":[
         "time_lock": 71,
         "from_length": 1,
         "to_length": 1,
-        "fee": 8.12,
-        "fee_raw": 81200,
+        "fee": 8.178,
+        "fee_raw": 81780,
+        "amount": 20,
+        "amount_raw": 200000,
+        "total_amount": 281780,
+        "total_amount_raw": 28.178,
         "timestamp": null,
         "timestamp_UTC": null,
         "timestamp_block": null,
         "timestamp_raw": null,
         "createdAtUTC": null,
         "block_id": null,
+        "isConfirmed": true,
+        "isVirtual": false,
         "from": {
             "trxs": [
                 {
                     "trx_from_address": "WEBD$gAaGpKWMi#$#1HgTW0qgndTbd1a71BM@7H$",
                     "trx_from_pub_key": "6df10437fc31019404258ea58da62a49973b03a81425eccacc82bee3ee229bf2",
                     "trx_from_signature": "149bf40b2efdce42b78054db342d9d38742c0bf27963883a1f1f26df4e52a5f8438afda342d78b6b95e78200719a46ebd53b5840f3f2cef6612cb214f296ec00",
-                    "trx_from_amount": 28.12,
-                    "trx_from_amount_raw": 281200
+                    "trx_from_amount": 28.178,
+                    "trx_from_amount_raw": 281780
                 }
             ],
             "addresses": [
                 "WEBD$gAaGpKWMi#$#1HgTW0qgndTbd1a71BM@7H$"
             ],
-            "amount": 28.12,
-            "amount_raw": 281200
+            "amount": 28.178,
+            "amount_raw": 281780
         },
         "to": {
             "trxs": [
