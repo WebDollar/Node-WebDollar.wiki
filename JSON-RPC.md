@@ -17,90 +17,98 @@
         - [Parameters](#parameters-1)
         - [Returns](#returns-1)
         - [Example](#example-1)
-      - [peerCount](#peercount)
+      - [networkHashRate](#networkhashrate)
         - [Parameters](#parameters-2)
         - [Returns](#returns-2)
         - [Example](#example-2)
-      - [protocolVersion](#protocolversion)
+      - [nodeWaitList](#nodewaitlist)
         - [Parameters](#parameters-3)
         - [Returns](#returns-3)
         - [Example](#example-3)
-      - [syncing](#syncing)
+      - [peerCount](#peercount)
         - [Parameters](#parameters-4)
         - [Returns](#returns-4)
         - [Example](#example-4)
-      - [accounts](#accounts)
+      - [protocolVersion](#protocolversion)
         - [Parameters](#parameters-5)
         - [Returns](#returns-5)
         - [Example](#example-5)
-      - [deleteAccount](#deleteaccount)
+      - [syncing](#syncing)
         - [Parameters](#parameters-6)
         - [Returns](#returns-6)
         - [Example](#example-6)
-      - [encryptAccount](#encryptaccount)
+      - [accounts](#accounts)
         - [Parameters](#parameters-7)
         - [Returns](#returns-7)
         - [Example](#example-7)
-      - [exportAccount](#exportaccount)
+      - [deleteAccount](#deleteaccount)
         - [Parameters](#parameters-8)
         - [Returns](#returns-8)
         - [Example](#example-8)
-      - [importAccount](#importaccount)
+      - [encryptAccount](#encryptaccount)
         - [Parameters](#parameters-9)
         - [Returns](#returns-9)
         - [Example](#example-9)
-      - [newAccount](#newaccount)
+      - [exportAccount](#exportaccount)
         - [Parameters](#parameters-10)
         - [Returns](#returns-10)
         - [Example](#example-10)
-      - [blockNumber](#blocknumber)
+      - [importAccount](#importaccount)
         - [Parameters](#parameters-11)
         - [Returns](#returns-11)
         - [Example](#example-11)
-      - [getBalance](#getbalance)
+      - [newAccount](#newaccount)
         - [Parameters](#parameters-12)
         - [Returns](#returns-12)
         - [Example](#example-12)
-      - [getTransactionCount](#gettransactioncount)
+      - [blockNumber](#blocknumber)
         - [Parameters](#parameters-13)
         - [Returns](#returns-13)
         - [Example](#example-13)
-      - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
+      - [getBalance](#getbalance)
         - [Parameters](#parameters-14)
         - [Returns](#returns-14)
         - [Example](#example-14)
-      - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
+      - [getTransactionCount](#gettransactioncount)
         - [Parameters](#parameters-15)
         - [Returns](#returns-15)
         - [Example](#example-15)
-      - [sendTransaction](#sendtransaction)
+      - [getBlockTransactionCountByHash](#getblocktransactioncountbyhash)
         - [Parameters](#parameters-16)
         - [Returns](#returns-16)
         - [Example](#example-16)
-      - [sendRawTransaction](#sendrawtransaction)
+      - [getBlockTransactionCountByNumber](#getblocktransactioncountbynumber)
         - [Parameters](#parameters-17)
         - [Returns](#returns-17)
         - [Example](#example-17)
-      - [getBlockByHash](#getblockbyhash)
+      - [sendTransaction](#sendtransaction)
         - [Parameters](#parameters-18)
         - [Returns](#returns-18)
         - [Example](#example-18)
-      - [getBlockByNumber](#getblockbynumber)
+      - [sendRawTransaction](#sendrawtransaction)
         - [Parameters](#parameters-19)
         - [Returns](#returns-19)
         - [Example](#example-19)
-      - [getTransactionByHash](#gettransactionbyhash)
+      - [getBlockByHash](#getblockbyhash)
         - [Parameters](#parameters-20)
         - [Returns](#returns-20)
         - [Example](#example-20)
-      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+      - [getBlockByNumber](#getblockbynumber)
         - [Parameters](#parameters-21)
         - [Returns](#returns-21)
         - [Example](#example-21)
-      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+      - [getTransactionByHash](#gettransactionbyhash)
         - [Parameters](#parameters-22)
         - [Returns](#returns-22)
         - [Example](#example-22)
+      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+        - [Parameters](#parameters-23)
+        - [Returns](#returns-23)
+        - [Example](#example-23)
+      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+        - [Parameters](#parameters-24)
+        - [Returns](#returns-24)
+        - [Example](#example-24)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -149,6 +157,8 @@ The examples also do not include the URL/IP & port combination which must be the
 
 * [clientVersion](#clientversion)
 * [netVersion](#netversion)
+* [networkHashRate](#networkHashRate)
+* [nodeWaitList](#nodeWaitList)
 * [peerCount](#peercount)
 * [protocolVersion](#protocolversion)
 * [syncing](#syncing)
@@ -227,6 +237,61 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"netVersion","params":[],"id":1}'
         "id": 1,
         "name": "Webdollar MainNet"
     }
+}
+```
+
+***
+
+#### networkHashRate
+
+Returns the current network hash rate.
+
+##### Parameters
+none
+
+##### Returns
+
+`Integer` - The current network hash rate.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"networkHashRate","params":[],"id":1}'
+
+// Result
+{
+    "id":1,
+    "jsonrpc": "2.0",
+    "result": 1234567890
+}
+```
+
+***
+
+#### nodeWaitList
+
+Returns the current node wait list.
+
+##### Parameters
+none
+
+##### Returns
+
+`Array` - The current node wait list.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"nodeWaitList","params":[],"id":1}'
+
+// Result
+{
+    "id":1,
+    "jsonrpc": "2.0",
+    "result": [
+        "https://node1.example.com",
+        "https://node2.example.com",
+    ]
 }
 ```
 
