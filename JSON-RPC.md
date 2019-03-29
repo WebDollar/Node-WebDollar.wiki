@@ -547,11 +547,11 @@ Imports an existing account from a JSON Object.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"importAccount","params":[{
-        "version"   : "0.1",
-        "address"   : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$",
-        "publicKey" : "<address public key>",
-        "privateKey": "<address private key>"
+curl -X POST --data '{"jsonrpc":"2.0","method":"importAccount","params":[{ \
+        "version"   : "0.1", \
+        "address"   : "WEBD$gCA2Ydie63YGu+4ZVIfA+xP6n$7@r4txvL$", \
+        "publicKey" : "<address public key>", \
+        "privateKey": "<address private key>" \
     }], "id":1}'
 
 // Result
