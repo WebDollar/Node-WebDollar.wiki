@@ -68,6 +68,7 @@
       - [getBalance](#getbalance)
         - [Parameters](#parameters-14)
         - [Returns](#returns-14)
+        - [Errors](#errors)
         - [Example](#example-14)
       - [getTransactionCount](#gettransactioncount)
         - [Parameters](#parameters-15)
@@ -85,30 +86,35 @@
         - [Parameters](#parameters-18)
         - [Returns](#returns-18)
         - [Example](#example-18)
-      - [sendRawTransaction](#sendrawtransaction)
+      - [sendAdvancedTransaction](#sendadvancedtransaction)
         - [Parameters](#parameters-19)
         - [Returns](#returns-19)
+        - [Errors](#errors-1)
         - [Example](#example-19)
-      - [getBlockByHash](#getblockbyhash)
+      - [sendRawTransaction](#sendrawtransaction)
         - [Parameters](#parameters-20)
         - [Returns](#returns-20)
         - [Example](#example-20)
-      - [getBlockByNumber](#getblockbynumber)
+      - [getBlockByHash](#getblockbyhash)
         - [Parameters](#parameters-21)
         - [Returns](#returns-21)
         - [Example](#example-21)
-      - [getTransactionByHash](#gettransactionbyhash)
+      - [getBlockByNumber](#getblockbynumber)
         - [Parameters](#parameters-22)
         - [Returns](#returns-22)
         - [Example](#example-22)
-      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
+      - [getTransactionByHash](#gettransactionbyhash)
         - [Parameters](#parameters-23)
         - [Returns](#returns-23)
         - [Example](#example-23)
-      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+      - [getTransactionByBlockHashAndIndex](#gettransactionbyblockhashandindex)
         - [Parameters](#parameters-24)
         - [Returns](#returns-24)
         - [Example](#example-24)
+      - [getTransactionByBlockNumberAndIndex](#gettransactionbyblocknumberandindex)
+        - [Parameters](#parameters-25)
+        - [Returns](#returns-25)
+        - [Example](#example-25)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -787,11 +793,11 @@ Creates new transaction.
 ##### Parameters
 
 1. `Object` - The transaction object
-  - `from`: `String`, - The address the transaction is sent from.
+  - `from`: `String` - The address the transaction is sent from.
   - `to`: `String`, - The address the transaction is directed to.
-  - `value`: `QUANTITY`  - Integer of the value sent with this transaction (in Webdollar coins)
-  - `fee`: `QUANTITY`  - (optional) Integer of the fee for this transaction (in Webdollar coins)
-  - `password`: `String`  -  (optional) The password corresponding to the "from" address, if this is encrypted 
+  - `value`: `QUANTITY` - Integer of the value sent with this transaction (in Webdollar coins)
+  - `fee`: `QUANTITY` - (optional) Integer of the fee for this transaction (in Webdollar coins)
+  - `password`: `String` -  (optional) The password corresponding to the "from" address, if this is encrypted 
 
 ```js
 params: [{
@@ -799,7 +805,7 @@ params: [{
     "to": "WEBD$gDs#W$n1#8zf@9JmLsgV7vvRirfdrC+Y@v$",
     "value": 500000,
     "fee": 100000,
-    "password": "AAAA BBBB CCCC DDDD EEEE FFFF GGGGG HHHH IIII JJJJ KKKK LLLL"
+    "password": "AAAA BBBB CCCC DDDD EEEE FFFF GGGGG HHHH IIII JJJJ KKKK LLLL" // optional
 }]
 ```
 
@@ -811,6 +817,63 @@ params: [{
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"sendTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+    "id":1,
+    "jsonrpc": "2.0",
+    "result": "9dfc1de8fc6877f77a61ba1af6e9d4da310d09061cb5ca59fa45f7bf3b2217e3"
+}
+```
+
+***
+
+#### sendAdvancedTransaction
+
+Creates new advanced transaction.
+
+##### Parameters
+
+1. `Array` - The "From" Addresses objects list
+  - `address`: `String` - The address the transaction is sent from.
+  - `value`: `QUANTITY` - Integer of the value sent from this address (in Webdollar coins)
+  - `password`: `String` -  (optional) The password corresponding to the current address, if this is encrypted 
+
+2. `Array` - The "To" Addresses objects list
+  - `address`: `String` - The address the transaction is sent to.
+  - `value`: `QUANTITY` - Integer of the value sent to this address (in Webdollar coins)
+
+Note: The fee is automatically calculated based on the transaction size in bytes
+
+```js
+params: [
+    [
+        {
+            "address": "WEBD$gCt+f$3rJ7Q@AGrGVhqZ$2ke+o8E6BVpbv$",
+            "value": 100000,
+            "password": "AAAA BBBB CCCC DDDD EEEE FFFF GGGGG HHHH IIII JJJJ KKKK LLLL" // optional
+        }
+    ],
+    [
+        {
+            "address": "WEBD$gDs#W$n1#8zf@9JmLsgV7vvRirfdrC+Y@v$",
+            "value": 100000,
+        }
+    ]
+]
+```
+
+##### Returns
+
+`String` - the transaction hash.
+
+##### Errors
+- "Address "{address}" is invalid" - When one of the addresses is invalid
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendAdvancedTransaction","params":[{see above}],"id":1}'
 
 // Result
 {
